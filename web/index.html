@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Origin Shield Console</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">HTTP Origin Shield</p>
+        <h1>Cache control console</h1>
+      </header>
+      <section class="panel">
+        <label for="admin-token">Bearer token</label>
+        <input id="admin-token" type="password" placeholder="development-token">
+        <button id="refresh" type="button">Refresh</button>
+      </section>
+      <section class="panel">
+        <h2>Health</h2>
+        <pre id="health">Not loaded</pre>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
