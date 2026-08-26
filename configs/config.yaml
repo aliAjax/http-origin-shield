@@ -1,0 +1,18 @@
+listen_addr: ":18332"
+admin_token: "development-token"
+default_origin: "http://127.0.0.1:19332"
+disk_path: "./data/cache"
+memory_bytes: 33554432
+disk_bytes: 268435456
+max_object_bytes: 16777216
+max_body_bytes: 1048576
+origin_concurrency: 32
+request_timeout: "30s"
+origin_timeout: "15s"
+shutdown_timeout: "10s"
+default_ttl: "30s"
+max_vary_fields: 8
+requests_per_second: 200
+tenant_header: "X-Tenant-ID"
+allow_authorization: false
+
