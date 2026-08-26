@@ -1,0 +1,14 @@
+{
+  "project_intro": "基于 Go 实现的 HTTP Origin Shield Web 项目，一款后端服务，完成反向缓存、源站防护、条件再验证与请求合并。",
+  "mode": "service",
+  "start": "go run ./cmd/server",
+  "workdir": ".",
+  "env": {
+    "ORIGIN_SHIELD_LISTEN_ADDR": ":18332",
+    "ORIGIN_SHIELD_ADMIN_TOKEN": "development-token",
+    "ORIGIN_SHIELD_DEFAULT_ORIGIN": "http://127.0.0.1:19332"
+  },
+  "ready_url": "http://127.0.0.1:18332/readyz",
+  "ready_status": [200, 204],
+  "startup_timeout": 20
+}
