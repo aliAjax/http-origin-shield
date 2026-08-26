@@ -1,0 +1,91 @@
+openapi: 3.0.3
+info:
+  title: HTTP Origin Shield Control API
+  version: 1.0.0
+servers:
+  - url: http://localhost:18332
+paths:
+  /healthz:
+    get:
+      operationId: health
+      responses:
+        "200": {description: Process is alive}
+  /readyz:
+    get:
+      operationId: readiness
+      responses:
+        "200": {description: Cache and routing are ready}
+        "503": {description: Draining or unavailable}
+  /metrics:
+    get:
+      operationId: metrics
+      responses:
+        "200": {description: Prometheus text exposition}
+  /control/v1/routes:
+    get:
+      security: [{bearerAuth: []}]
+      responses:
+        "200": {description: Active immutable route version}
+    post:
+      security: [{bearerAuth: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [routes]
+              properties:
+                routes:
+                  type: array
+                  items: {$ref: "#/components/schemas/Route"}
+      responses:
+        "201": {description: Published route version}
+  /control/v1/routes/{version}/rollback:
+    post:
+      security: [{bearerAuth: []}]
+      parameters:
+        - in: path
+          name: version
+          required: true
+          schema: {type: integer, format: int64}
+      responses:
+        "200": {description: Newly published rollback version}
+  /control/v1/purge:
+    post:
+      security: [{bearerAuth: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/PurgeRequest"}
+      responses:
+        "200": {description: Purge result}
+  /control/v1/cache/stats:
+    get:
+      security: [{bearerAuth: []}]
+      responses:
+        "200": {description: Tiered cache counters}
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer}
+  schemas:
+    Route:
+      type: object
+      required: [id, host, path_prefix, origin]
+      properties:
+        id: {type: string}
+        host: {type: string}
+        path_prefix: {type: string}
+        origin: {type: string, format: uri}
+        default_ttl: {type: integer, description: Go duration nanoseconds}
+        enabled: {type: boolean}
+        strip_prefix: {type: boolean}
+    PurgeRequest:
+      type: object
+      properties:
+        tenant: {type: string}
+        url_prefix: {type: string}
+        surrogate_key: {type: string}
+        dry_run: {type: boolean}
+
