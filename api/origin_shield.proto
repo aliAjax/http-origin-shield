@@ -1,0 +1,21 @@
+syntax = "proto3";
+package originshield.v1;
+option go_package = "github.com/enterprise-labs/http-origin-shield/api/gen/originshieldv1";
+
+service OriginShieldControl {
+  rpc GetActiveRoutes(GetActiveRoutesRequest) returns (RouteVersion);
+  rpc PublishRoutes(PublishRoutesRequest) returns (RouteVersion);
+  rpc RollbackRoutes(RollbackRoutesRequest) returns (RouteVersion);
+  rpc Purge(PurgeRequest) returns (PurgeResult);
+  rpc GetCacheStats(GetCacheStatsRequest) returns (CacheStats);
+}
+message GetActiveRoutesRequest {}
+message GetCacheStatsRequest {}
+message Route { string id=1; string host=2; string path_prefix=3; string origin=4; int64 default_ttl_ns=5; bool enabled=6; bool strip_prefix=7; }
+message RouteVersion { int64 number=1; int64 created_at_unix=2; repeated Route routes=3; }
+message PublishRoutesRequest { repeated Route routes=1; }
+message RollbackRoutesRequest { int64 version=1; }
+message PurgeRequest { string tenant=1; string url_prefix=2; string surrogate_key=3; bool dry_run=4; }
+message PurgeResult { int32 matched=1; int32 deleted=2; repeated string keys=3; }
+message CacheStats { int64 entries=1; int64 bytes=2; uint64 hits=3; uint64 misses=4; uint64 evictions=5; uint64 corruptions=6; }
+
