@@ -1,0 +1,20 @@
+services:
+  origin:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.origin
+    ports: ["19332:19332"]
+  shield:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    environment:
+      ORIGIN_SHIELD_LISTEN_ADDR: ":18332"
+      ORIGIN_SHIELD_DEFAULT_ORIGIN: "http://origin:19332"
+      ORIGIN_SHIELD_DISK_PATH: "/var/lib/origin-shield"
+    ports: ["18332:18332"]
+    volumes: ["cache-data:/var/lib/origin-shield"]
+    depends_on: [origin]
+volumes:
+  cache-data: {}
+
